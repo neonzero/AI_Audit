@@ -1,0 +1,33 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ include "risk-service.fullname" . }}
+  labels:
+    app: {{ include "risk-service.name" . }}
+spec:
+  replicas: {{ .Values.replicaCount }}
+  selector:
+    matchLabels:
+      app: {{ include "risk-service.name" . }}
+  template:
+    metadata:
+      labels:
+        app: {{ include "risk-service.name" . }}
+    spec:
+      containers:
+        - name: risk-service
+          image: "{{ .Values.image.repository }}:{{ .Values.image.tag }}"
+          imagePullPolicy: {{ .Values.image.pullPolicy }}
+          ports:
+            - containerPort: 8080
+          env:
+            - name: DB_HOST
+              value: "{{ .Values.config.DB_HOST }}"
+            - name: DB_PORT
+              value: "{{ .Values.config.DB_PORT }}"
+            - name: DB_NAME
+              value: "{{ .Values.config.DB_NAME }}"
+            - name: DB_USER
+              value: "{{ .Values.config.DB_USER }}"
+            - name: DB_PASSWORD
+              value: "{{ .Values.config.DB_PASSWORD }}"

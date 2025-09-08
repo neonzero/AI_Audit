@@ -1,0 +1,31 @@
+spring:
+  application:
+    name: risk-service
+---
+spring:
+  profiles: local
+  datasource:
+    url: jdbc:postgresql://${DB_HOST:localhost}:${DB_PORT:5432}/${DB_NAME:riskdb}
+    username: ${DB_USER:postgres}
+    password: ${DB_PASSWORD:postgres}
+---
+spring:
+  profiles: dev
+  datasource:
+    url: jdbc:postgresql://${DB_HOST:localhost}:${DB_PORT:5432}/${DB_NAME:riskdb}
+    username: ${DB_USER:postgres}
+    password: ${DB_PASSWORD:postgres}
+---
+spring:
+  profiles: staging
+  datasource:
+    url: jdbc:postgresql://${DB_HOST:localhost}:${DB_PORT:5432}/${DB_NAME:riskdb}
+    username: ${DB_USER:postgres}
+    password: ${DB_PASSWORD:postgres}
+---
+spring:
+  profiles: prod
+  datasource:
+    url: jdbc:postgresql://${DB_HOST:localhost}:${DB_PORT:5432}/${DB_NAME:riskdb}
+    username: ${DB_USER:postgres}
+    password: ${DB_PASSWORD:postgres}

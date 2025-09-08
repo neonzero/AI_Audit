@@ -1,0 +1,15 @@
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: {{ include "risk-service.fullname" . }}-np
+spec:
+  podSelector:
+    matchLabels:
+      app: {{ include "risk-service.name" . }}
+  ingress:
+    - from:
+        - namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: api-gateway
+  policyTypes:
+    - Ingress
